@@ -22,7 +22,7 @@
       items.forEach(function (n) { if (+n.getAttribute('data-left') === 0) done++; });
       var bar = document.querySelector('.progress .bar i'), num = document.querySelector('.progress .n');
       if (bar) bar.style.width = (done / items.length * 100) + '%';
-      if (num) num.textContent = 'تم ' + toAr(done) + ' من ' + toAr(items.length);
+      if (num) num.textContent = done === items.length ? 'تمّت كلها ✓' : 'تم ' + toAr(done) + ' من ' + toAr(items.length);
     }
     items.forEach(function (node) {
       var id = node.getAttribute('data-item');
@@ -69,5 +69,11 @@
       });
     });
     search.addEventListener('input', apply);
+    var reset = document.getElementById('reset-search');
+    if (reset) reset.addEventListener('click', function () {
+      search.value = ''; active = 'all';
+      chips.forEach(function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-collection') === 'all' ? 'true' : 'false'); });
+      apply(); search.focus();
+    });
   }
 })();
